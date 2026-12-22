@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ایران فال | مجموعه جامع فال آنلاین</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #090714;
+      --bg-mid: #1a1230;
+      --gold: #e7c579;
+      --gold-soft: rgba(231, 197, 121, 0.28);
+      --glass: rgba(20, 15, 38, 0.78);
+      --text: #f7f2e8;
+      --muted: #c6bdd9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(124, 77, 255, 0.24), transparent 45%),
+        radial-gradient(circle at 86% 20%, rgba(231, 197, 121, 0.16), transparent 42%),
+        linear-gradient(160deg, var(--bg-deep), var(--bg-mid) 56%, #0c0918);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 16px;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 720px;
+      display: grid;
+      gap: 18px;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--gold);
+      border: 1px solid var(--gold-soft);
+      background: rgba(231, 197, 121, 0.09);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff4d4, var(--gold) 55%, #b98b34);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+      gap: 8px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      color: #161024;
+      background: linear-gradient(135deg, #f3d896, #c8983c);
+      border-color: transparent;
+    }
+
+    .scene {
+      perspective: 1400px;
+    }
+
+    .card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      min-height: 370px;
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      width: 100%;
+      min-height: 370px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--gold-soft);
+      border-radius: 24px;
+      padding: 30px 24px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .mandala {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--gold);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      font-size: 2.2rem;
+      color: var(--gold);
+      box-shadow: 0 0 32px rgba(231, 197, 121, 0.18);
+    }
+
+    .front h2 {
+      font-size: 1.3rem;
+      color: #fff5dc;
+      margin-bottom: 8px;
+    }
+
+    .front p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 440px;
+      line-height: 1.85;
+      margin-bottom: 22px;
+    }
+
+    .back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      justify-content: space-between;
+      text-align: right;
+      align-items: stretch;
+    }
+
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--gold-soft);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .fal-title {
+      color: var(--gold);
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .fal-cat {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.07);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .excerpt {
+      white-space: pre-line;
+      font-size: 1.04rem;
+      line-height: 2.05;
+      color: #fff8ea;
+      background: rgba(0, 0, 0, 0.28);
+      border-right: 3px solid var(--gold);
+      padding: 15px 16px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .interp {
+      background: rgba(231, 197, 121, 0.08);
+      border: 1px solid rgba(231, 197, 121, 0.2);
+      border-radius: 14px;
+      padding: 14px 16px;
+      line-height: 1.9;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .interp strong {
+      color: var(--gold);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: 12px;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f3d896, #c8983c);
+      color: #161024;
+      padding: 12px 28px;
+      font-size: 1.02rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      flex: 1;
+      min-width: 115px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border: 1px solid var(--gold-soft);
+      padding: 11px 14px;
+      font-size: 0.9rem;
+    }
+
+    .vip {
+      background: linear-gradient(135deg, rgba(231, 197, 121, 0.14), rgba(34, 22, 66, 0.8));
+      border: 1px solid var(--gold-soft);
+      border-radius: 20px;
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .vip h3 { color: var(--gold); font-size: 1.06rem; margin-bottom: 4px; }
+    .vip p { color: var(--muted); font-size: 0.88rem; }
+
+    .vip-btn {
+      text-decoration: none;
+      color: #161024;
+      background: var(--gold);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1c1433;
+      color: var(--gold);
+      border: 1px solid var(--gold-soft);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 50;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="badge">رایگان • چندبخشی • آماده توسعه پولی</div>
+      <h1>ایران فال</h1>
+      <p>نوع فال را انتخاب کن، نیت کن و کارت را برگردان</p>
+    </header>
+
+    <nav class="tabs" id="tabs" aria-label="انواع فال">
+      <button type="button" class="tab-btn active" data-cat="hafez">فال حافظ</button>
+      <button type="button" class="tab-btn" data-cat="tarot">فال تاروت</button>
+      <button type="button" class="tab-btn" data-cat="anbia">فال انبیا</button>
+      <button type="button" class="tab-btn" data-cat="abjad">فال ابجد</button>
+      <button type="button" class="tab-btn" data-cat="daily">طالع روزانه</button>
+    </nav>
+
+    <section class="scene">
+      <div class="card" id="card">
+        <div class="face front">
+          <div class="mandala" id="front-icon">✦</div>
+          <h2 id="front-title">فال حافظ</h2>
+          <p id="front-desc">نفس عمیق بکش، نیت کن و برای گشودن فال حافظ روی دکمه زیر بزن.</p>
+          <button type="button" class="btn btn-gold" id="draw-btn">گرفتن فال</button>
+        </div>
+
+        <div class="face back">
+          <div>
+            <div class="head-row">
+              <span class="fal-title" id="title">عنوان</span>
+              <span class="fal-cat" id="cat-label">دسته</span>
+            </div>
+            <div class="excerpt" id="excerpt"></div>
+            <div class="interp">
+              <strong>تعبیر و پیام</strong>
+              <span id="interp"></span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-gold" id="again-btn">فال دوباره</button>
+            <button type="button" class="btn btn-ghost" id="copy-btn">کپی متن</button>
+            <button type="button" class="btn btn-ghost" id="share-btn">اشتراک‌گذاری</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vip">
+      <div>
+        <h3>خدمات اختصاصی و مشاوره پولی</h3>
+        <p>تحلیل عمیق نیت، فال ترکیبی یا رزرو مشاوره فردی (آماده اتصال به لینک پرداخت)</p>
+      </div>
+      <a href="#vip" class="vip-btn" id="vip-btn">سفارش ویژه</a>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const META = {
+      hafez: { label: "فال حافظ", icon: "✦", desc: "نفس عمیق بکش، نیت کن و برای گشودن فال حافظ روی دکمه زیر بزن." },
+      tarot: { label: "فال تاروت", icon: "☾", desc: "تمرکز کن و یکی از کارت‌های نمادین تاروت را برای دیدن پیام مسیرت بکش." },
+      anbia: { label: "فال انبیا", icon: "☀", desc: "با آرامش نیت کن و پیام عبرت‌آموز و امیدوارکننده این بخش را بخوان." },
+      abjad: { label: "فال ابجد", icon: "◈", desc: "حروف و نمادهای ابجد را به نیت تصمیم پیش رو بازخوانی کن." },
+      daily: { label: "طالع روزانه", icon: "✺", desc: "انرژی غالب امروز و بهترین اقدام پیشنهادی را دریافت کن." }
+    };
+
+    const DATA = {
+      hafez: [
+        {
+          title: "غزل ۱",
+          excerpt: "ألا یا أیّها السّاقی أدر کأساً و ناولها\nکه عشق آسان نمود اول ولی افتاد مشکل‌ها",
+          interp: "در شروع یک مسیر مهم هستی. چالش‌های اولیه نباید تو را دلسرد کند؛ با صبر و برنامه‌ریزی به نتیجه می‌رسی."
+        },
+        {
+          title: "غزل ۳",
+          excerpt: "سحر با باد می‌گفتم حدیث آرزومندی\nخطاب آمد که واثق شو به الطاف خداوندی",
+          interp: "خبر خوش و گشایشی در راه است. امیدت را حفظ کن و قدم بعدی را با اطمینان بردار."
+        },
+        {
+          title: "غزل ۴",
+          excerpt: "یوسف گمگشته باز آید به کنعان غم مخور\nکلبه احزان شود روزی گلستان غم مخور",
+          interp: "دوره انتظار رو به پایان است و آنچه به تعویق افتاده به شکلی بهتر به مسیرت بازمی‌گردد."
+        }
+      ],
+      tarot: [
+        {
+          title: "کارت خورشید (The Sun)",
+          excerpt: "روشنایی • وضوح • موفقیت",
+          interp: "ابهام‌ها کنار می‌روند. زمان مناسبی برای ابراز خود، شروع کار جدید یا جمع‌بندی یک توافق است."
+        },
+        {
+          title: "کارت ستاره (The Star)",
+          excerpt: "امید • الهام • آرامش پس از طوفان",
+          interp: "حتی اگر نتیجه فوری نباشد، جهت حرکتت درست است. به شهود و برنامه‌های بلندمدتت اعتماد کن."
+        },
+        {
+          title: "کارت ارابه (The Chariot)",
+          excerpt: "حرکت • تمرکز • پیروزی با اراده",
+          interp: "کنترل فرمان در دست خودت است. از پراکندگی دوری کن و تمام توان را روی یک اولویت بگذار."
+        }
+      ],
+      anbia: [
+        {
+          title: "پیام حضرت یوسف (ع)",
+          excerpt: "صبر در دل آزمون، راه را به عزت باز می‌کند.",
+          interp: "شرایط فعلی موقتی است. در برابر بدگمانی یا عجله واکنش تند نشان نده؛ نتیجه نهایی به نفع توست."
+        },
+        {
+          title: "پیام حضرت نوح (ع)",
+          excerpt: "ساختن کشتی، پیش از رسیدن طوفان آغاز می‌شود.",
+          interp: "پیش‌بینی و آماده‌سازی امروز، جلوی خسارت فردا را می‌گیرد. روی مهارت‌ها و پشتوانه‌ات سرمایه‌گذاری کن."
+        }
+      ],
+      abjad: [
+        {
+          title: "ترکیب الف - ل - م (گشایش)",
+          excerpt: "عناصر: آتش و باد • حرکت رو به جلو",
+          interp: "در این نیت، گفت‌وگوی مستقیم و شفاف سریع‌تر از انتظار گره را باز می‌کند. از تعلل بپرهیز."
+        },
+        {
+          title: "ترکیب ن - و - ر (تأمل)",
+          excerpt: "عناصر: آب و خاک • سنجش پیش از امضا",
+          interp: "پیش از تعهد مالی یا عاطفی جدید، جزئیات را یک بار دیگر بررسی کن؛ فرصت واقعی از دست نمی‌رود."
+        }
+      ],
+      daily: [
+        {
+          title: "انرژی امروز: تعادل و اقدام هوشمند",
+          excerpt: "اولویت: ۱ کار مهم • پرهیز: تصمیم عجولانه",
+          interp: "امروز برای مرتب‌کردن کارهای نیمه‌تمام و گفتن «نه» به حاشیه‌ها عالی است. یک قدم کوچک ولی قطعی بردار."
+        },
+        {
+          title: "انرژی امروز: ارتباط و هم‌افزایی",
+          excerpt: "اولویت: گفت‌وگو • پرهیز: سکوت طولانی",
+          interp: "یک پیام یا تماس ساده می‌تواند مسیر همکاری یا تفاهم را باز کند. شنونده دقیق‌تری باش."
+        }
+      ]
+    };
+
+    let activeCat = "hafez";
+    let current = DATA.hafez[0];
+
+    const card = document.getElementById("card");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function setCategory(cat) {
+      activeCat = cat;
+      card.classList.remove("flipped");
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      document.getElementById("front-icon").textContent = META[cat].icon;
+      document.getElementById("front-title").textContent = META[cat].label;
+      document.getElementById("front-desc").textContent = META[cat].desc;
+    }
+
+    function pickRandom() {
+      const list = DATA[activeCat];
+      current = list[Math.floor(Math.random() * list.length)];
+      document.getElementById("title").textContent = current.title;
+      document.getElementById("cat-label").textContent = META[activeCat].label;
+      document.getElementById("excerpt").textContent = current.excerpt;
+      document.getElementById("interp").textContent = current.interp;
+    }
+
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      setCategory(btn.dataset.cat);
+    });
+
+    document.getElementById("draw-btn").addEventListener("click", () => {
+      pickRandom();
+      card.classList.add("flipped");
+    });
+
+    document.getElementById("again-btn").addEventListener("click", () => {
+      card.classList.remove("flipped");
+      setTimeout(() => {
+        pickRandom();
+        card.classList.add("flipped");
+      }, 420);
+    });
+
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      const text = `${META[activeCat].label} - ${current.title}\n\n${current.excerpt}\n\nتعبیر: ${current.interp}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("متن فال کپی شد");
+      } catch (_) {
+        showToast("امکان کپی خودکار در این مرورگر نیست");
+      }
+    });
+
+    document.getElementById("share-btn").addEventListener("click", async () => {
+      const text = `${META[activeCat].label} - ${current.title}\n\n${current.excerpt}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: current.title, text, url: location.href });
+          return;
+        } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(`${text}\n${location.href}`);
+        showToast("لینک و متن فال کپی شد");
+      } catch (_) {
+        showToast("لینک را از نوار آدرس کپی کنید");
+      }
+    });
+
+    document.getElementById("vip-btn").addEventListener("click", (e) => {
+      e.preventDefault();
+      // در آینده این آدرس را به لینک درگاه پرداخت، فرم سفارش یا ربات تلگرام تغییر بده
+      showToast("بخش خدمات اختصاصی به‌زودی فعال می‌شود");
+    });
+  </script>
+</body>
+</html>
